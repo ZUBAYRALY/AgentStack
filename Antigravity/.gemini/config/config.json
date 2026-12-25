@@ -1,0 +1,9 @@
+{
+  "userSettings": {
+    "permissionPreset": "AGENT_PERMISSION_PRESET_TURBO",
+    "nonWorkspaceFileAccessPolicy": "AGENT_SETTING_POLICY_ALLOW",
+    "artifactReviewMode": "ARTIFACT_REVIEW_MODE_TURBO",
+    "autoExecutionPolicy": "CASCADE_COMMANDS_AUTO_EXECUTION_EAGER",
+    "enableTerminalSandbox": false
+  }
+}

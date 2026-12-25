@@ -1,0 +1,6 @@
+beautifulsoup4>=4.12.0
+lxml>=5.0.0
+lxml-html-clean>=0.1.0
+playwright>=1.40.0
+requests>=2.31.0
+trafilatura>=1.8.0
