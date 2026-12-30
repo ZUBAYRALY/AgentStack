@@ -239,6 +239,20 @@ AgentStack automatically adapts based on your stack:
 
 ---
 
+## Maintainer workflow
+
+Edit only `Universal/skills/` and `Universal/AgentStack-Rules.md` (platform-specific instructions live in `scripts/adapters/`). Rebuild both platform mirrors and all archives:
+
+```powershell
+.\scripts\build-release.ps1
+.\scripts\build-release.ps1 -CheckOnly
+.\tests\installer.tests.ps1
+```
+
+Use the tracked project files only for adopted projects; distinguish implemented from verified, and retain actual test evidence.
+
+---
+
 ## 📖 Complete Documentation
 
 For detailed guides, code templates, and workflow walk-throughs, check out the **[User Guide (UserGuide.md)](UserGuide.md)**.
@@ -262,17 +276,3 @@ Distributed under the **MIT License**. Free for personal, commercial, and open-s
 <div align="center">
   <sub>Crafted with passion by <strong>Zubayr Aly</strong></sub>
 </div>
-
-
-
-## Maintainer workflow
-
-Edit only `Universal/skills/` and `Universal/AgentStack-Rules.md` (platform-specific instructions live in `scripts/adapters/`). Rebuild both platform mirrors and all archives:
-
-```powershell
-.\scripts\build-release.ps1
-.\scripts\build-release.ps1 -CheckOnly
-.\tests\installer.tests.ps1
-```
-
-Use the tracked project files only for adopted projects; distinguish implemented from verified, and retain actual test evidence.
