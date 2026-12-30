@@ -17,7 +17,7 @@ python --version
 ```
 *(Use `python3 --version` on macOS/Linux if `python` is not mapped to Python 3.)*
 
-If Python is not installed, install it based on user's OS:
+If Python is missing, continue with the existing project design system and manual recommendations. Offer installation only if the user approves.
 
 **macOS:**
 ```bash
@@ -50,9 +50,9 @@ Extract key information from user request:
 
 ### Step 2: Generate Design System (REQUIRED)
 
-**Always start with `--design-system`** to get comprehensive recommendations with reasoning:
+**Start with the current project design system. For new or redesigned interfaces, use `--design-system` if the CLI is available** to get comprehensive recommendations with reasoning:
 
-> **Path Note:** Commands below assume the installed skills root (for example `~/.gemini/config/skills/ui-ux-pro-max/scripts/search.py`, `~/.claude/skills/ui-ux-pro-max/scripts/search.py`, or `.agent/skills/ui-ux-pro-max/scripts/search.py`). Replace `skills/ui-ux-pro-max/...` with that installed path if running from a project workspace, and use `python` on Windows (`python3` on macOS/Linux).
+> **Path Note:** Commands below assume the installed skills root (for example `~/.gemini/config/skills/ui-ux-pro-max/scripts/search.py`, `~/.claude/skills/ui-ux-pro-max/scripts/search.py`, or `.agents/skills/ui-ux-pro-max/scripts/search.py`). Replace `skills/ui-ux-pro-max/...` with that installed path if running from a project workspace, and use `python` on Windows (`python3` on macOS/Linux).
 
 ```bash
 python skills/ui-ux-pro-max/scripts/search.py "<product_type> <industry> <keywords>" --design-system [-p "Project Name"]

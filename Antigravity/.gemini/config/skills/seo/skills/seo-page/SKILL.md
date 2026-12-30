@@ -14,6 +14,9 @@ metadata:
   category: seo
 ---
 
+> Resolve <seo_root> to the absolute installed SEO skill directory before executing any script. Quote paths on all platforms; use an available Python 3 interpreter. If unavailable, report the limitation instead of installing without approval.
+
+
 # Single Page Analysis
 
 ## What to Analyze
@@ -22,7 +25,7 @@ metadata:
 - Title tag: 50-60 characters, includes primary keyword, unique
 - Meta description: 150-160 characters, compelling, includes keyword
 - Meta description is not a restatement of the title: run
-  `python skills/seo/scripts/runtime.py run metadata_template.py --title "<title>" --description "<desc>" --json`
+  `python "<seo_root>/scripts/runtime.py" run metadata_template.py --title "<title>" --description "<desc>" --json`
   (heuristic, deterministic string comparison). A description that opens by
   repeating its own title and closes on a stock CTA ("Try it free now.",
   "Start free!") is templated metadata, the shape bulk generation jobs produce

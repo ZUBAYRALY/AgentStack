@@ -11,6 +11,9 @@ metadata:
   testing: "Pytest + Pytest-AsyncIO"
 ---
 
+> **AgentStack scope:** Existing project conventions and explicit requirements take precedence over these examples. Apply only relevant guidance. Use the shared rules for safe tests, approvals and truthful completion. Do not introduce dependencies or redesign unrelated parts without need.
+
+
 # 🐍 Python: Expert Modern Python & FastAPI Skill
 
 This skill provides complete Python engineering intelligence for production-grade, async-safe, and cleanly structured Python backends, APIs, and microservices.
@@ -31,7 +34,7 @@ When working within an active project, this skill synchronizes with the workspac
 - ✅ **Audit Log**: `[done](../done/SKILL.md)`
 - 🗺️ **Roadmap**: `[phases](../phases/SKILL.md)`
 
-> ⚡ **Mandatory Execution Rule**: After completing every endpoint, service, database migration, bug fix, or milestone, the AI must automatically update `Memory.md`, `done.md`, and `Phases.md`.
+> **Project tracking:** Update existing opted-in project tracking files once per implementation turn, using evidence and noting untested work.
 
 ---
 
@@ -51,12 +54,12 @@ When working within an active project, this skill synchronizes with the workspac
    - Use union types (`str | None`), generic collections (`list[Item]`, `dict[str, Any]`).
 
 4. **Targeted Edits & Clean Code**:
-   - Touch **ONLY** the specific file, module, router, or function requested by the user. Do not make unrequested sweeping refactors.
-   - Always provide the complete updated file when creating or replacing code, with no truncation placeholders.
+   - Keep changes scoped to the request, including necessary dependent files and tests.
+   - Edit complete files directly; summarize the diff unless full file text is requested.
    - Keep newly generated code free of unnecessary inline comments; preserve existing unrelated comments unless asked.
 
 5. **Security, Environment Isolation & No Unauthorized Commands**:
-   - Assume an isolated virtual environment (`.venv` via `uv`, Poetry, or `venv`). Never run destructive migrations, package installs, or full test suites unless requested.
+   - Assume an isolated virtual environment (`.venv` via `uv`, Poetry, or `venv`). Run safe targeted local checks when permitted; require approval for destructive migrations, installs, remote writes or costly operations.
    - Never use raw SQL string interpolation (use async SQLAlchemy 2.0 ORM/parameterized bindings), hash passwords with `bcrypt`/`argon2`, manage config via `pydantic-settings`, and guard outbound `httpx` requests against SSRF.
    - Never return dummy/simulated responses; persist data in real storage.
 

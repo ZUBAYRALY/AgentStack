@@ -1,6 +1,6 @@
 ---
 name: seo
-description: "Comprehensive SEO analysis for any website or business type. Full site audits, single-page analysis, technical SEO (crawlability, indexability, Core Web Vitals with INP), schema markup, content quality (E-E-A-T), image optimization, sitemap analysis, and GEO for AI Overviews/ChatGPT/Perplexity. Industry detection for SaaS, e-commerce, local, publishers, agencies. Triggers on: SEO, audit, schema, Core Web Vitals, sitemap, E-E-A-T, AI Overviews, GEO, technical SEO, content quality, page speed."
+description: "Comprehensive SEO analysis for any website or business type. Full site audits, single-page analysis, technical SEO (crawlability, indexability, Core Web Vitals with INP), schema markup, content quality (E-E-A-T), image optimization, sitemap analysis, and GEO for AI Overviews/ChatGPT/Perplexity. Industry detection for SaaS, e-commerce, local, publishers, agencies. Triggers on explicit website SEO, SEO audit, search indexing, Schema.org, sitemap, Core Web Vitals, E-E-A-T, AI Overviews or GEO. Not general code audits or database schemas."
 user-invocable: true
 argument-hint: "[command] [url]"
 license: MIT
@@ -14,7 +14,7 @@ metadata:
 
 **Invocation:** `/seo $1 $2` where `$1` is the command and `$2` is the URL or argument.
 
-**Runtime:** Run bundled Python tools via `python <seo_root>/scripts/runtime.py run <script.py>` (cross-platform, including Windows PowerShell) or `<seo_root>/scripts/claude-seo run <script.py>` on Unix, where `<seo_root>` is the installed `seo` directory (for example `~/.gemini/config/skills/seo`, `~/.claude/skills/seo`, or `.agent/skills/seo`). Never improvise global package installations when running bundled SEO scripts.
+**Runtime:** Run bundled Python tools via `python "<seo_root>/scripts/runtime.py" run <script.py>` (cross-platform, including Windows PowerShell) or `<seo_root>/scripts/claude-seo run <script.py>` on Unix, where `<seo_root>` is the installed `seo` directory (for example `~/.gemini/config/skills/seo`, `~/.claude/skills/seo`, or `.agents/skills/seo`). Never improvise global package installations when running bundled SEO scripts.
 
 Comprehensive SEO analysis across all industries (SaaS, local services,
 e-commerce, publishers, agencies). Orchestrates 24 sub-skills (21 core + 1 framework
@@ -58,27 +58,27 @@ integration + 2 extension mirrors) and 18 sub-agents listed under `seo/skills/` 
 
 Run setup only when the user explicitly invokes `/seo setup` or explicitly asks
 to repair dependencies. Execute
-`python <seo_root>/scripts/runtime.py setup`, report core and Chromium
+`python "<seo_root>/scripts/runtime.py" setup`, report core and Chromium
 status separately, and do not fall back to global or user package installation.
 For diagnosis, execute
-`python <seo_root>/scripts/runtime.py doctor --json`; its output
+`python "<seo_root>/scripts/runtime.py" doctor --json`; its output
 intentionally omits absolute paths and environment values. If any
 `runtime.py run` command reports that setup is
 required, suggest `/seo setup` and do not improvise a `pip install`.
 
 ## Orchestration Logic
 
-When the user invokes `/seo audit`, delegate to subagents in parallel:
+When the user invokes `/seo audit`, use available specialists only if supported and authorized; otherwise execute the same checks sequentially inline. Pass the absolute resolved SEO root to every specialist. Do not assume nested skills are independently discoverable.
 1. Detect business type (SaaS, local, ecommerce, publisher, agency, other)
 2. Spawn subagents: seo-technical, seo-content, seo-schema, seo-sitemap, seo-performance, seo-visual, seo-geo
-3. If Google API credentials detected (`python <seo_root>/scripts/runtime.py run google_auth.py --check`), also spawn seo-google agent
+3. If Google API credentials detected (`python "<seo_root>/scripts/runtime.py" run google_auth.py --check`), also spawn seo-google agent
 4. If local business detected, also spawn seo-local agent
 5. If local business detected AND DataForSEO MCP available, also spawn seo-maps agent
-6. If backlink APIs detected (`python <seo_root>/scripts/runtime.py run backlinks_auth.py --check`), also spawn seo-backlinks agent
+6. If backlink APIs detected (`python "<seo_root>/scripts/runtime.py" run backlinks_auth.py --check`), also spawn seo-backlinks agent
 7. If Firecrawl MCP available, use `firecrawl_map` to discover all site URLs before analysis
 8. If content strategy signals detected (blog, pillar pages, topic clusters), also spawn seo-cluster agent
 9. If e-commerce detected, also spawn seo-ecommerce agent
-10. If drift baseline exists for this URL (`python <seo_root>/scripts/runtime.py run drift_history.py <url>`), also spawn seo-drift agent
+10. If drift baseline exists for this URL (`python "<seo_root>/scripts/runtime.py" run drift_history.py <url>`), also spawn seo-drift agent
 11. Always include seo-sxo in full audits (search experience applies to all sites)
 12. Collect results and generate unified report with SEO Health Score (0-100)
 13. **Synthesize via the 10-principle framework** (see "Synthesis Methodology" below), walk PERCEIVE → ANALYZE → VALIDATE → ACT before bucketing findings into Critical / High / Medium / Low
@@ -86,7 +86,7 @@ When the user invokes `/seo audit`, delegate to subagents in parallel:
 15. **Offer PDF report**: "Generate a professional PDF report? Use `/seo google report full`"
 
 For individual commands, load the relevant sub-skill directly.
-After any analysis command completes, offer to generate a PDF report via `python <seo_root>/scripts/runtime.py run google_report.py`.
+After any analysis command completes, offer to generate a PDF report via `python "<seo_root>/scripts/runtime.py" run google_report.py`.
 
 ## Synthesis Methodology
 

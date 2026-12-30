@@ -1,4 +1,4 @@
-﻿# 📖 AgentStack — Complete User Guide
+# 📖 AgentStack — Complete User Guide
 
 Welcome to the **AgentStack** comprehensive user guide. This document details how to initialize, configure, and operate the autonomous multi-ecosystem workflow and skills framework across Web, Python, and Android development.
 
@@ -38,13 +38,11 @@ Welcome to the **AgentStack** comprehensive user guide. This document details ho
 ## 2. Installation & Setup
 
 ### 0. One-Click Setup Kit (Recommended, Windows)
-The `assets/` folder ships two ready-to-run archives. Download the one that matches your tool, unzip it, and double-click `setup-all.bat`. The kit copies all **24 skills** and merges the matching config file without wiping your existing settings.
+Run `setup-all.bat` from the repository, or unzip [AgentStack-Setup.zip](assets/AgentStack-Setup.zip) and run it. The console lets you select 1 Claude Code, 2 Antigravity, 3 Both, or 0 Cancel.
 
-| Kit | Target tool | What it installs |
-|---|---|---|
-| **[assets/Claude-Setup.zip](assets/Claude-Setup.zip)** | **Claude Code** | 24 skills -> `~/.claude/skills/` + `CLAUDE.md` + `settings.json` |
-| **[assets/Antigravity-Setup.zip](assets/Antigravity-Setup.zip)** | **Google Antigravity** | 24 skills -> `~/.gemini/config/skills/` + `GEMINI.md` + `config.json` |
+The installer preserves existing permission settings and unrelated instructions, backs up changed files to `~/.agentstack/backups/`, and rolls back changes if an installation fails. It also registers Claude SEO agents. Single-platform ZIPs remain available.
 
+For unattended installation: `setup-all.bat -Target Claude`, `setup-all.bat -Target Antigravity`, or `setup-all.bat -Target Both`. Restart the selected agent(s). Existing v3.0 TURBO/bypass settings must be reviewed manually.
 ### 1. Clone the Repository
 ```bash
 git clone https://github.com/ZUBAYRALY/AgentStack.git
@@ -75,35 +73,35 @@ mkdir -p ~/.gemini/config/skills && cp -R AgentStack/Universal/skills/* ~/.gemin
 ```
 
 ### Option B: Install into a Specific Project Workspace
-Copy `Universal/skills` into `.agent/skills/` inside your project root:
+Copy `Universal/skills` into `.agents/skills/` inside your project root:
 
 ```powershell
 # Windows (PowerShell)
 New-Item -ItemType Directory -Force "D:\Path\To\MyProject\.agent" | Out-Null
-Copy-Item -Recurse -Force "AgentStack\Universal\skills" "D:\Path\To\MyProject\.agent\skills"
+Copy-Item -Recurse -Force "AgentStack\Universal\skills" "D:\Path\To\MyProject\.agents\skills"
 ```
 
 ```bash
 # macOS & Linux
 mkdir -p /path/to/my-project/.agent
-cp -R AgentStack/Universal/skills /path/to/my-project/.agent/skills
+cp -R AgentStack/Universal/skills /path/to/my-project/.agents/skills
 ```
 
 ### Option C: Using the Classic v1 Workflows
-If you prefer the original `.agent/workflows/*.md` + `.agent/skills/` layout from AgentStack v1, the classic workflow files are preserved inside `Universal/workflows/`:
+If you prefer the original `.agents/workflows/*.md` + `.agents/skills/` layout from AgentStack v1, the classic workflow files are preserved inside `Universal/workflows/`:
 
 ```powershell
 # Windows (PowerShell)
 New-Item -ItemType Directory -Force "D:\Path\To\MyProject\.agent" | Out-Null
-Copy-Item -Recurse -Force "AgentStack\Universal\workflows" "D:\Path\To\MyProject\.agent\workflows"
-Copy-Item -Recurse -Force "AgentStack\Universal\skills" "D:\Path\To\MyProject\.agent\skills"
+Copy-Item -Recurse -Force "AgentStack\Universal\workflows" "D:\Path\To\MyProject\.agents\workflows"
+Copy-Item -Recurse -Force "AgentStack\Universal\skills" "D:\Path\To\MyProject\.agents\skills"
 ```
 
 ```bash
 # macOS & Linux
 mkdir -p /path/to/my-project/.agent
-cp -R AgentStack/Universal/workflows /path/to/my-project/.agent/workflows
-cp -R AgentStack/Universal/skills /path/to/my-project/.agent/skills
+cp -R AgentStack/Universal/workflows /path/to/my-project/.agents/workflows
+cp -R AgentStack/Universal/skills /path/to/my-project/.agents/skills
 ```
 
 ---
@@ -149,7 +147,7 @@ To bring AgentStack into an existing application, simply run `/project` or promp
    - Reconstructs **`PRD.md`** around existing capabilities.
    - Marks verified working endpoints and views as `[x]` in **`done.md`**.
    - Identifies completed phases in **`Phases.md`** and aligns the active phase indicator.
-   - Records runtime ports, server environments, and database URLs in **`Memory.md`**.
+   - Records runtime ports and non-secret server environments in **`Memory.md`**.
 3. **Executive Briefing**:
    - Delivers a concise status report: *"Audit complete! Detected 14 routes and 8 models. Currently at Phase 4. What would you like to build or optimize next?"*
 
@@ -255,7 +253,7 @@ AgentStack runs on the **Automatic Sync Protocol**:
   - **`memory` (`Memory.md`)**: Real-time system status, runtime telemetry, and active focus.
   - **`done` (`done.md`)**: Cumulative checklist of all verified endpoints and components.
   - **`phases` (`Phases.md`)**: Checks off finished roadmap items.
-- You never need to prompt the AI to remember what it just built.
+- Tracked projects read the existing state before working, and record implemented, verified, blocked or reverted status with evidence.
 
 ---
 

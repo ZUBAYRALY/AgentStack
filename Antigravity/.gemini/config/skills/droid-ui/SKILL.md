@@ -5,6 +5,9 @@ user-invocable: true
 argument-hint: "[screen-or-composable] [ui-state]"
 ---
 
+> **AgentStack scope:** Existing project conventions and explicit requirements take precedence over these examples. Apply only relevant guidance. Use the shared rules for safe tests, approvals and truthful completion. Do not introduce dependencies or redesign unrelated parts without need.
+
+
 # 🎨 Droid UI Protocol – Jetpack Compose & Material 3
 
 This sub-workflow governs all UI design, layout structure, Material 3 theming, and Composable component implementations for Android.

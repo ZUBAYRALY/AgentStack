@@ -5,6 +5,9 @@ user-invocable: true
 argument-hint: "[page-or-component] [state]"
 ---
 
+> **AgentStack scope:** Existing project conventions and explicit requirements take precedence over these examples. Apply only relevant guidance. Use the shared rules for safe tests, approvals and truthful completion. Do not introduce dependencies or redesign unrelated parts without need.
+
+
 # 🎨 Frontend Web Development Protocol
 
 **Project Tech Stack**: `[Configure: e.g., React / Next.js / Vue + TailwindCSS + Lucide Icons + Motion (motion/react)]`
@@ -12,7 +15,7 @@ argument-hint: "[page-or-component] [state]"
 ---
 
 ## 📚 Essential Documents
-Before building or modifying frontend code, always review:
+Before building or modifying frontend code, review the relevant existing project documents and only the relevant references below:
 - 📄 **[prd](../prd/SKILL.md)**: UI requirements, target user flows, and page specifications.
 - 🎨 **[design](../design/SKILL.md)**: Color system, theme tokens (dark/light), typography, and component standards.
 - 🏗️ **[architecture](../architecture/SKILL.md)**: Routing structure, layout hierarchy, and state management.
@@ -49,8 +52,8 @@ Before building or modifying frontend code, always review:
 ---
 
 ## 🚫 Frontend Strict Execution Rules
-1. Touch **ONLY** the targeted frontend component, page, or style file.
-2. Provide the **FULL** updated file content without truncating code.
+1. Keep changes scoped to the request, including necessary dependent files and tests.
+2. Edit files directly and summarize the diff.
 3. Keep generated code clean without unnecessary comments; preserve existing unrelated comments.
-4. 🚫 Do **NOT** execute `npm run build` or automated browser tests without explicit user instruction.
-5. **AUTOMATIC SYNC**: Update the active project's `Memory.md` and `done.md` (following **[memory](../memory/SKILL.md)** and **[done](../done/SKILL.md)**) immediately after adding or modifying frontend pages.
+4. 🚫 Run safe targeted local checks when permitted; require approval for destructive migrations, installs, remote writes or costly operations.
+> **Project tracking:** Update existing opted-in project tracking files once per implementation turn, using evidence and noting untested work.

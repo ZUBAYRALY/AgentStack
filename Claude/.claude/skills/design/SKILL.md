@@ -5,6 +5,9 @@ user-invocable: true
 argument-hint: "[theme-or-component]"
 ---
 
+> **AgentStack scope:** Existing project conventions and explicit requirements take precedence over these examples. Apply only relevant guidance. Use the shared rules for safe tests, approvals and truthful completion. Do not introduce dependencies or redesign unrelated parts without need.
+
+
 # 🎨 Design System & UI Specification (Design.md)
 
 **Project Name**: `[Project Name]`  

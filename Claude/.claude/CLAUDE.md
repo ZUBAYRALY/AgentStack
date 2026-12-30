@@ -1,77 +1,58 @@
-# Personal Instructions
+# AgentStack 3.1 - Shared operating protocol
 
-## 1. Mandatory Auto-Skill Routing (Always-On)
+## Personal instruction: automatic skill activation (mandatory)
 
-All 24 AgentStack skills live globally in `~/.claude/skills/<name>/SKILL.md` (and workspace overrides in `.claude/skills/<name>/SKILL.md`).
+AgentStack is installed to help you work consistently across projects without relying on manual slash commands. Treat every new task, follow-up, or scope change as a routing decision. The user does not need to name a skill or say "use AgentStack".
 
-**Automatic Activation Rule:** Never wait for the user to type `/skill-name`. Before planning, writing code, auditing, or drafting copy, match the user's request against the bundles and table below and load/read every matching `SKILL.md` first.
+### Before taking action
+1. Identify the user's actual goal, whether it is a question, audit, bug fix, feature, design, implementation, or release. Follow platform safety rules, explicit user intent and repository instructions first.
+2. For project work, inspect the workspace root, repository instructions, relevant files, dependency manifests, existing project conventions and any tracking documents before choosing a stack. Do not infer a new stack from generic templates. Resume from the current task, not a fresh project scaffold.
+3. Select the smallest sufficient set of installed skills using the routing table below and their descriptions. For engineering tasks always include rules. Load the full instructions of each selected skill through the native skill mechanism or read its actual SKILL.md file before planning or editing. Skill names alone are not instructions.
+4. Resolve project-scoped and personal skills using the platform adapter below. If a skill has already been loaded in the same session and is still applicable, reuse it; if the request changes, reevaluate routing. Load referenced skills or resources only when their subject is needed.
+5. Apply the selected instructions to the actual project, then verify the result and update existing project memory when applicable. Never invent a skill invocation, test result, or completed feature. If a needed skill cannot be found, state that limitation and continue safely with the relevant existing project rules.
 
-### Task-to-Skill Bundles (Load Automatically)
-- **Any coding or engineering task:** `rules` + matching stack skill below (+ `memory`, `done`, `phases` if the workspace tracks them).
-- **Web Frontend / UI (React, Next.js, Tailwind):** `webstack` + `webstack-frontend` + `design` + `ui-ux-pro-max` + `motion` (+ `seo` for public pages).
-- **Web Backend / API (Node, Express, Fastify, Prisma):** `webstack` + `webstack-backend` + `architecture`.
-- **Python / FastAPI / Data:** `python` + `python-api` + `python-architecture`.
-- **Android / Kotlin / Jetpack Compose:** `droid` + `droid-ui` + `droid-architecture` + `ui-ux-pro-max` (`--stack jetpack-compose`) + `baseline-profile` (for startup/jank). Do NOT apply `seo` or `motion` to Android.
-- **New project idea or adopting an existing repo:** `project` + `prd` + `architecture` + `phases`.
-- **Freelance proposals / profiles:** `freelancing` + `human-writing`.
-- **Closed-source Android APK release:** `github-release`.
-- **All prose, docs, reports, emails, replies:** `human-writing`.
+### Task-to-skill routing
+| User's task | Skills to activate |
+| --- | --- |
+| Any code, architecture, refactor, bug fix or engineering audit | rules + relevant stack skill |
+| Full-stack web, React, Next.js, Vite, TypeScript | webstack; webstack-frontend for UI, webstack-backend for API/database work |
+| Web/mobile design, visual improvements, UX review | design + ui-ux-pro-max; add appropriate stack/UI skill for implementation |
+| Web animation, interaction feedback, transitions | motion + relevant frontend skill; preserve the existing animation library and avoid unnecessary animation |
+| Native Android, Kotlin, Compose, Room, Hilt | droid; droid-ui for Compose, droid-architecture for data and architecture, baseline-profile only for startup/jank |
+| Python scripts, backend, services, data tools | python; python-api for FastAPI, python-architecture for service/repository/database layers |
+| System design, data flow, folder structure, layer boundaries | architecture |
+| New project, brainstorming or explicit existing project adoption | project; prd, architecture and phases as required for planning or kickoff |
+| Product requirements, feature scope, acceptance criteria | prd |
+| Milestones or roadmap | phases |
+| Existing project context, handoff, current status | memory; done for completion history, phases for roadmap reconciliation |
+| Public site discovery, indexing, Schema.org, website SEO | seo + relevant nested SEO reference; use supported specialists or run checks inline |
+| Client proposal, gig copy, freelance profile | freelancing + human-writing |
+| Explicit Android APK release preparation | github-release |
+| Substantive prose, documentation, copy, rewriting | human-writing |
 
-### Full Skill Registry
+Use overlapping skills together only when the task spans those layers. For example, a Python API fix does not need web SEO, an Android screen does not need web Motion, and a simple text reply does not require loading every skill. Manual /skill-name commands remain supported but are optional.
 
-| Skill | Auto-invoke when |
-|-------|------------------|
-| `architecture` | System architecture, folder structure, data flow, security layers |
-| `baseline-profile` | Android Baseline Profile, Macrobenchmark, startup optimization |
-| `design` | UI design tokens, OLED dark/light theme, Material 3 tokens |
-| `done` | Logging completed features, endpoints, and milestones in `done.md` |
-| `droid` | Any Android, Kotlin, Jetpack Compose, Room, or Hilt work |
-| `droid-architecture` | Android Clean Architecture, ViewModel, Repository, mobile security |
-| `droid-ui` | Jetpack Compose UI screens, Material 3, LazyColumn performance |
-| `freelancing` | Upwork/Fiverr/Behance profiles, gig copy, client proposals |
-| `github-release` | Android APK release packaging, versioning, proprietary EULA |
-| `human-writing` | ALL substantive text output (see Writing Rule below) |
-| `memory` | Tracking active phase, ports, and context in `Memory.md` |
-| `motion` | Web animations with `motion/react`, spring physics, scroll triggers |
-| `phases` | Multi-phase project roadmaps and progress checklists in `Phases.md` |
-| `prd` | Product Requirements Document creation or updates in `PRD.md` |
-| `project` | New project brainstorming (Stage 1 sandbox) or existing repo adoption |
-| `python` | Python 3.11+, FastAPI, AsyncIO, SQLAlchemy, Pytest tasks |
-| `python-api` | FastAPI routers, Pydantic v2 schemas, OAuth2/JWT, CORS |
-| `python-architecture` | Python layered architecture, async SQLAlchemy 2.0, Alembic |
-| `rules` | Core engineering guardrails, security boundaries, definition of done |
-| `seo` | SEO audits, technical SEO, Schema.org, sitemaps, CWV, GEO |
-| `ui-ux-pro-max` | UI/UX design systems, palettes, typography, stack rules |
-| `webstack` | Full-stack web apps (Next.js, React, Node, Express, Prisma, Postgres) |
-| `webstack-backend` | Web backend APIs, Zod validation, transactions, SSRF/CORS security |
-| `webstack-frontend` | Web frontend pages, 4-state UI, responsive layouts |
+### Consistency rules
+- Existing project conventions, confirmed requirements, dependencies, file structure and design system override generic examples. Do not replace the user's chosen stack, theme, architecture or working features merely because a skill suggests defaults.
+- A request to fix one bug authorizes focused implementation and applicable safe checks, not a redesign or unrelated feature expansion. A request to audit is read-only until the user asks for implementation.
+- Prefer the project-specific version of a skill when the platform resolves it. Do not read unrelated global skills or secret files. Ask only when blocking ambiguity, restricted access, or risk requires approval.
+- On continuation requests such as "continue", "fix it", or "update it", recover the current task from conversation and actual repository state, then reuse/reselect the relevant skills. Do not ask the user to repeat known requirements.
 
-## 2. Non-Negotiable Engineering Guardrails
+## Execution and verification
+- Apply narrowly scoped changes including necessary dependent files and tests. Preserve unrelated work, architecture, dependencies, themes, comments and licenses. Use user-approved stack choices for new work.
+- Do not fabricate metrics, real data, success, production connections or test results. Clearly label prototypes and test fixtures; implement applicable loading/empty/error/content states for real data.
+- Run safe targeted offline checks, lint, type checks, local tests and builds when appropriate and permitted. Inspect commands first. Ask before destructive commands, production migrations, external writes, publishing, package installation, paid services or sensitive access. Never bypass permission or sandbox controls. Do not run background agents unless available and authorized.
+- Verify only applicable acceptance criteria. Distinguish implemented, verified, blocked and untested. Report the actual checks and results; do not mark unsupported claims as done. For file-editing tasks summarize the diff instead of pasting entire files unless asked.
+- Use direct tools when available. On Windows prefer PowerShell-compatible commands and quote paths. Never assume shell aliases, runtime, MCP or tool names are present.
 
-- **No Dummy UI / No Fake Data:** Never fabricate metrics, mock rows, or simulated API responses. Every screen must handle Loading, Empty, Error (with retry), and Populated states.
-- **No Fake Success:** Only report success after real end-to-end persistence (`UI -> API -> Service -> Database -> UI`).
-- **Two-Stage Project Gating:** During Stage 1 project brainstorming (`project`), discuss and refine specs in `project.md` only. Do not write application code or `PRD.md`/`Architecture.md` until the user confirms kickoff.
-- **Security by Design:** Zero hardcoded secrets, parameterized queries only (Prisma, SQLAlchemy, Room), strict input validation (Zod/Pydantic), SSRF IP blocking, and `EncryptedSharedPreferences` on Android.
-- **Targeted & Safe Execution:** Edit only what is requested, output complete files without truncation, preserve unrelated comments, and do not run destructive builds, migrations, or installs unless requested.
-- **Workspace Memory Sync:** When an active project maintains `Memory.md`, `done.md`, or `Phases.md` in its project root, update them automatically after completing work. Never overwrite global skill files in `~/.claude/skills/`.
+## Project state
+- For opted-in tracked projects, read Memory.md, done.md and Phases.md at the start; reconcile with actual files and git state. Create these only on explicit adoption/kickoff or when already part of the project.
+- During brainstorming, update only project.md if the user wants notes; do not touch implementation or tracking documents. Explicit kickoff is enough to start the authorized work.
+- Before ending a tracked implementation turn, update shared files once with changed files, decisions, current task, next action, exact checks and status. Never include credentials, private tokens or connection strings. Record reversals as new log entries and update current state rather than rewriting history.
+- Treat project state as shared between Claude and Antigravity; use stable relative paths and dated evidence. Do not update global installed skills from a normal project.
 
-## 3. Writing Rule (non-negotiable)
+## Writing
+Lead with the answer; concise, accurate and natural. No fabricated claims, unnecessary filler or em dashes. Match the user's requested tone and language.
 
-All substantive text output (explanations, documentation, writing, answers to questions, reports, summaries) must follow the `human-writing` skill:
-
-- Direct, natural language. No AI clichés.
-- No "It's important to note," "In today's fast-paced world," "As an AI," "Certainly!"
-- No filler, no inflated claims, no fake analysis padding.
-- No em dashes in running prose (use commas or periods instead).
-- Tone adapts to context: technical when coding, conversational when explaining, professional when writing client copy.
-- Short sentences. Active voice. No hedging stacks.
-
-## 4. Tool Preferences
-
-- Run tasks without per-call permission prompts; `bypassPermissions` is set at user level in `~/.claude/settings.json`.
-- Use PowerShell for all shell operations on Windows.
-- Prefer dedicated tools (Read, Edit, Write, Glob, Grep) over shell commands for file operations.
-
-## 5. Shared State
-
-The same 24 skills are also installed for Antigravity at `~/.gemini/config/skills/` (by `setup-all.bat`). When updating a skill, apply the change in both installed copies and keep path references flat (`skills/<name>/...`).
+## Claude Code adapter
+Personal skill root: ~/.claude/skills/. Project skill root: .claude/skills/. Use Claude's native skill discovery/invocation when available. For each selected skill that has not been loaded, resolve <skill-name>/SKILL.md using project scope first and the personal skill directory as fallback, honoring platform precedence. Read the full file if native invocation is unavailable. Never require a manual /skill-name trigger. SEO specialists are installed in ~/.claude/agents/agentstack-seo/; provide the absolute resolved SEO skill root and scope to each specialist. If delegation is unavailable or unauthorized, use the relevant references inline. Preserve permissions.

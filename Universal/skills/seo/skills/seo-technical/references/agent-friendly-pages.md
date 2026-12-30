@@ -165,9 +165,9 @@ Chrome DevTools and look for:
 - Any `<div>` with `onclick` and no `role` / `tabindex` → custom widget that
   agents won't see.
 
-`python skills/seo/scripts/runtime.py run render_page.py <URL> --mode auto --a11y-tree --json` loads the
+`python "<seo_root>/scripts/runtime.py" run render_page.py <URL> --mode auto --a11y-tree --json` loads the
 page headlessly and captures Chromium's full accessibility tree through CDP.
-Use `python skills/seo/scripts/runtime.py run agent_ux_check.py <URL> --json` for the bounded Agent-UX
+Use `python "<seo_root>/scripts/runtime.py" run agent_ux_check.py <URL> --json` for the bounded Agent-UX
 heuristic and its explicit complete, partial, or unavailable score status.
 
 ## Last verified

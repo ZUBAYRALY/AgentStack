@@ -13,20 +13,18 @@ This document establishes the universal, non-negotiable rules and execution boun
 
 ## 1. Non-Negotiable Core Rules
 
-### 1.1 Automatic Persistent Memory Sync (Mandatory)
-- ⚡ **Rule**: The AI must **AUTOMATICALLY** update the **active project's** `Memory.md`, `done.md`, and `Phases.md` (following the templates in **[memory](../memory/SKILL.md)**, **[done](../done/SKILL.md)**, and **[phases](../phases/SKILL.md)**) after completing any code change, feature addition, bug fix, or milestone. Do not overwrite globally installed skill files.
-- 🚫 **Never** wait for the user to request or remind about memory synchronization.
+### 1.1 Shared project state
+- For adopted or already tracked projects, read Memory.md, done.md and Phases.md at start, then update relevant files once per implementation turn. Do not create tracking files for unrelated audits or small tasks. Record exact evidence, pending work and next steps; never write secrets. Do not modify global skills.
 
 ### 1.2 No Dummy UI & No Fake Data
-- Every visible UI element must:
+- Every data-driven UI element or interactive action must, as applicable:
   - Perform a real implemented backend action,
   - Display real persisted database data,
   - Or display a clear `Empty State` / `Not Connected` state with actionable triggers.
 - 🚫 **NEVER** fabricate dummy metrics, fake database rows, fake charts, or simulated notifications.
 
-### 1.3 No Fake Success
-- AI and backend must **NEVER** report success unless the backend actually executed and persisted the change:
-  $$\text{UI} \longrightarrow \text{API} \longrightarrow \text{Service} \longrightarrow \text{Database/Storage} \longrightarrow \text{Persisted Result} \longrightarrow \text{UI}$$
+### 1.3 Evidence-based success
+- Report actual checks and outcomes. For mutations, verify persistence when applicable; for read-only, UI-only, CLI or documentation tasks, verify appropriate acceptance criteria instead. Untested work is implemented, not verified.
 
 ### 1.4 AI & API Budget Guard (Safe Defaults)
 - Default to free or locally configured models and zero-cost APIs unless explicitly configured otherwise by the user.
@@ -40,23 +38,21 @@ This document establishes the universal, non-negotiable rules and execution boun
 
 ## 2. Strict Execution Protocols (Metaprompt)
 
-### 2.1 Targeted Edits Only
-- Touch **ONLY** the specific file, component, or endpoint requested by the user.
-- Do not make unrequested sweeping refactors across untouched components.
+### 2.1 Targeted edits
+- Keep the change scoped to the request, including required dependencies and tests. Preserve unrelated work and existing conventions.
 
-### 2.2 Full Output Mandate
-- Always provide the **FULL** updated file. No snippets, no placeholders, no `// ... rest of code`.
+### 2.2 Output
+- Edit files directly when available; summarize changes and evidence. Provide complete file content when explicitly requested.
 
 ### 2.3 Clean Code Comments
 - Keep newly generated code clean and avoid redundant comments or filler explanations.
 - Preserve existing unrelated comments, license headers, and docstrings when editing existing files unless asked otherwise.
 
-### 2.4 No Unauthorized Commands / Testing
-- 🚫 Do **NOT** run automatic build commands (`npm run build`, `pytest`, etc.) unless the user explicitly requests it.
-- 🚫 Do **NOT** trigger automatic browser testing or subagents unless explicitly requested.
+### 2.4 Verification and permission
+- Run safe targeted offline tests, build, lint and type checks when appropriate and permitted; inspect commands first. Ask before package installs, destructive commands, remote writes, production migrations, paid services or publication. Do not bypass permission controls. Only delegate when supported and authorized.
 
-### 2.5 Direct Access Protocol
-- Maintain direct dashboard load without artificial authentication traps or login loops during development.
+### 2.5 Authentication
+- Fix authentication loops without weakening authorization or production access controls.
 
 ---
 
@@ -66,7 +62,7 @@ This document establishes the universal, non-negotiable rules and execution boun
 - **Zero Secrets in Code**: Never hardcode API keys, database credentials, passwords, or tokens in source code, commits, or client-side bundles.
 - **Web**: Secrets strictly reside in backend `.env` files. Client bundles must never include private tokens (never prefix sensitive keys with `VITE_` or `NEXT_PUBLIC_`).
 - **Python**: Enforce `.env` isolation via `pydantic-settings`. Ensure `.env` is listed in `.gitignore`.
-- **Android**: Never store raw keys in `AndroidManifest.xml` or code. Store in `local.properties` (injected via `BuildConfig`) or retrieve securely from backend.
+- **Android**: Never store raw keys in `AndroidManifest.xml` or code. Keep privileged secrets on the backend; BuildConfig and APK contents are not secret storage. Use Android Keystore-backed storage for device credentials.
 
 ### 3.2 Injection Shields & Parameterized Queries
 - **Zero Raw SQL String Concatenation**: Every SQL query must use parameterized statements or ORM mapping (Prisma, async SQLAlchemy 2.0, Room DAOs).
@@ -75,7 +71,7 @@ This document establishes the universal, non-negotiable rules and execution boun
 ### 3.3 Network, SSRF & Transport Security
 - **HTTPS & TLS Enforcement**: All network transport must be encrypted (TLS 1.2/1.3).
 - **Android Network Security**: Enforce `android:usesCleartextTraffic="false"` to block unencrypted HTTP traffic.
-- **SSRF Prevention**: External HTTP fetchers (Node `fetch`, Python `httpx`, Android Retrofit) must block calls to private/loopback IP ranges (`127.0.0.1`, `10.0.0.0/8`, `192.168.0.0/16`, `169.254.169.254`).
+- **SSRF Prevention**: External HTTP fetchers (Node `fetch`, Python `httpx`, Android Retrofit) must block calls to private/loopback IP ranges including IPv4/IPv6 private, loopback, link-local, reserved and metadata addresses; validate DNS resolution and every redirect, using a controlled allowlist where practical.
 
 ### 3.4 Data at Rest & Storage Protection
 - **Password Hashing**: Passwords must always be hashed with `bcrypt` or `argon2` with appropriate work factors. Never store plain or MD5/SHA hashes.
@@ -84,11 +80,11 @@ This document establishes the universal, non-negotiable rules and execution boun
 
 ---
 
-## 4. Definition of Done Checklist
-A task, endpoint, or UI component is marked complete **ONLY** when:
-- [x] UI complete and verified responsive (desktop, tablet, mobile).
-- [x] Loading, Empty, Error, and Populated data states implemented.
-- [x] Backend endpoint validated with schema validation & authorization checks.
-- [x] Real database persistence and centralized error handling confirmed.
-- [x] Zero dummy data / Zero dead buttons.
-- [x] Active project's `done.md`, `Memory.md`, and `Phases.md` updated automatically (using **[done](../done/SKILL.md)**, **[memory](../memory/SKILL.md)**, and **[phases](../phases/SKILL.md)** templates).
+## 4. Definition of Done
+- [ ] Applicable acceptance criteria met.
+- [ ] Relevant automated or manual checks executed with recorded results.
+- [ ] Data integrity and authorization verified where relevant.
+- [ ] No new dead controls or unlabelled sample data.
+- [ ] Remaining blockers and untested behavior reported.
+- [ ] Opted-in project tracking synchronized.
+Mark only evidence-backed items; use N/A for irrelevant checks.

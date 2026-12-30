@@ -11,6 +11,11 @@ Use this template to maintain `Memory.md` in the **active project root** with pe
 
 ---
 
+## Session recovery and handoff
+- Read this document together with done.md, Phases.md and actual repo state at session start. Resolve stale notes against evidence; preserve user changes.
+- Update once per tracked implementation turn. Record date, agent-independent task ID, changed paths, evidence, status (planned / in progress / implemented / verified / blocked / reverted), blocker, decisions and exact next action.
+- Record commands and outcomes without credentials. Do not record secret values or database connection strings. Do not create tracking docs for untracked work.
+
 ## 1. Project Identity & Overview
 - **Project Name**: `[Project Name — Waiting for User Initial Specification]`
 - **Platform Scope**: `[Web (webstack) | Android App (droid) | Python API/CLI (python) | Full-Stack]`

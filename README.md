@@ -1,10 +1,10 @@
-﻿<div align="center">
+<div align="center">
   <h1>AgentStack</h1>
   <p><strong>The Universal Multi-Ecosystem Autonomous AI Developer Framework</strong></p>
   <p>Production-grade engineering protocols, design intelligence, fluid animations, technical SEO, and defensive security for Web (Next.js/React), Python (FastAPI/AsyncIO), and Android (Kotlin/Jetpack Compose).</p>
 
   <p>
-    <a href="RELEASE_NOTES.md"><img src="https://img.shields.io/badge/Version-3.0.0-informational?style=for-the-badge" alt="Version 3.0.0" /></a>
+    <a href="RELEASE_NOTES.md"><img src="https://img.shields.io/badge/Version-3.1.0-informational?style=for-the-badge" alt="Version 3.1.0" /></a>
     <a href="#-quick-start"><img src="https://img.shields.io/badge/Antigravity-Ready-8A2BE2?style=for-the-badge&logo=google" alt="Antigravity Ready" /></a>
     <a href="#-quick-start"><img src="https://img.shields.io/badge/Claude%20Code-Compatible-D97706?style=for-the-badge&logo=anthropic" alt="Claude Code Compatible" /></a>
     <a href="#-quick-start"><img src="https://img.shields.io/badge/Cursor%20%26%20Windsurf-Supported-2563EB?style=for-the-badge" alt="Cursor & Windsurf" /></a>
@@ -30,7 +30,7 @@ Instead of generic prompts, hallucinations, or fragile snippets, AgentStack esta
 ### 1. 🚦 Gated Onboarding & Adoption (`/project`)
 - **Stage 1 (Brainstorming Sandbox)**: Refine specs, identify personas, and select tech stacks in `project.md`. The AI is strictly barred from writing premature code.
 - **Stage 2 (Kickoff Trigger)**: Upon your confirmation, specs are automatically propagated across `PRD.md`, `Architecture.md`, `Phases.md`, and `Memory.md` to begin execution.
-- **Existing Project Adoption**: Drop `Universal/skills` into `.agent/skills` in any active codebase and run `/project` — the AI autonomously audits routes, models, packages, and marks finished tasks in `done.md`.
+- **Existing Project Adoption**: Drop `Universal/skills` into `.agents/skills` in any active codebase and run `/project` — the AI autonomously audits routes, models, packages, and marks finished tasks in `done.md`.
 
 ### 2. 🌐 WebStack (`webstack`)
 - **Tech Stack**: Next.js, React 18+, TypeScript, Tailwind CSS, Node.js/Express, Prisma ORM, PostgreSQL.
@@ -123,17 +123,28 @@ Instead of generic prompts, hallucinations, or fragile snippets, AgentStack esta
 
 ### Option 0: One-Click Setup Kit (Recommended, Windows)
 
-Download the pre-packaged setup kit from the **[assets/](assets/)** folder, unzip it, and double-click `setup-all.bat`. The kit installs all **24 skills** plus the right global config file for your tool of choice:
+Run the root **setup-all.bat** (Windows), or extract **[AgentStack-Setup.zip](assets/AgentStack-Setup.zip)** and run it. Select:
 
-| Kit | Target tool | What it installs |
-|---|---|---|
-| **[assets/Claude-Setup.zip](assets/Claude-Setup.zip)** | **Claude Code** | 24 skills → `~/.claude/skills/` + `CLAUDE.md` + `settings.json` |
-| **[assets/Antigravity-Setup.zip](assets/Antigravity-Setup.zip)** | **Google Antigravity** | 24 skills → `~/.gemini/config/skills/` + `GEMINI.md` + `config.json` |
+1. Claude Code
+2. Antigravity
+3. Both
+0. Cancel
 
-Each kit merges the config file safely, so it will not wipe your existing settings.
+The installer copies 24 core skills, merges a managed instruction block without removing unrelated instructions, and registers 18 SEO specialists for Claude Code. Existing permission settings are never changed. Changed files receive timestamped backups; failures are reported and rolled back.
+
+For unattended installation, run one of:
+
+```powershell
+.\setup-all.bat -Target Claude
+.\setup-all.bat -Target Antigravity
+.\setup-all.bat -Target Both
+```
+
+Single-platform archives are also available: [Claude-Setup.zip](assets/Claude-Setup.zip) and [Antigravity-Setup.zip](assets/Antigravity-Setup.zip). They select their platform automatically.
+
+If upgrading from v3.0, review any existing bypass/TURBO permissions manually. AgentStack does not change them. Restart the selected agent after installing.
 
 ---
-
 ### Option A: Copy All 24 Skills Globally
 
 Copy every skill into your global configuration so it works across every project:
@@ -163,38 +174,38 @@ mkdir -p ~/.gemini/config/skills && cp -R AgentStack/Universal/skills/* ~/.gemin
 
 ### Option B: Install into a Specific Project
 
-Copy `Universal/skills` into `.agent/skills/` (or `.claude/skills/` for Claude Code) in your project root:
+Copy `Universal/skills` into `.agents/skills/` (or `.claude/skills/` for Claude Code) in your project root:
 
 **Windows** (PowerShell):
 ```powershell
 New-Item -ItemType Directory -Force "D:\Path\To\YourProject\.agent" | Out-Null
-Copy-Item -Recurse -Force "Universal\skills" "D:\Path\To\YourProject\.agent\skills"
+Copy-Item -Recurse -Force "Universal\skills" "D:\Path\To\YourProject\.agents\skills"
 ```
 
 **macOS & Linux** (Terminal):
 ```bash
 mkdir -p /path/to/your-project/.agent
-cp -R AgentStack/Universal/skills /path/to/your-project/.agent/skills
+cp -R AgentStack/Universal/skills /path/to/your-project/.agents/skills
 ```
 
 ---
 
 ### Option C: Classic v1 Workflows + Skills
 
-If you want the legacy `.agent/workflows/*.md` + `.agent/skills/` layout, copy both folders from `Universal/`:
+If you want the legacy `.agents/workflows/*.md` + `.agents/skills/` layout, copy both folders from `Universal/`:
 
 **Windows** (PowerShell):
 ```powershell
 New-Item -ItemType Directory -Force "D:\Path\To\YourProject\.agent" | Out-Null
-Copy-Item -Recurse -Force "AgentStack\Universal\workflows" "D:\Path\To\YourProject\.agent\workflows"
-Copy-Item -Recurse -Force "AgentStack\Universal\skills" "D:\Path\To\YourProject\.agent\skills"
+Copy-Item -Recurse -Force "AgentStack\Universal\workflows" "D:\Path\To\YourProject\.agents\workflows"
+Copy-Item -Recurse -Force "AgentStack\Universal\skills" "D:\Path\To\YourProject\.agents\skills"
 ```
 
 **macOS & Linux** (Terminal):
 ```bash
 mkdir -p /path/to/your-project/.agent
-cp -R AgentStack/Universal/workflows /path/to/your-project/.agent/workflows
-cp -R AgentStack/Universal/skills /path/to/your-project/.agent/skills
+cp -R AgentStack/Universal/workflows /path/to/your-project/.agents/workflows
+cp -R AgentStack/Universal/skills /path/to/your-project/.agents/skills
 ```
 
 ---
@@ -215,7 +226,7 @@ Type in your chat:
 > The agent starts in **Stage 1 Brainstorming Sandbox**. Discuss requirements and tech stacks safely without premature code generation. When ready, tell the agent: *"Specs finalized, start implementation!"*
 
 ### Adopting an Existing Codebase
-Copy `Universal/skills` into `.agent/skills` inside your existing repo and prompt:
+Copy `Universal/skills` into `.agents/skills` inside your existing repo and prompt:
 > *"Audit this project and adopt AgentStack workflow."*
 > 
 > The AI scans packages, routes, database models, and components, updates `Architecture.md` and `done.md`, and positions `Phases.md` at your current milestone.
@@ -253,3 +264,15 @@ Distributed under the **MIT License**. Free for personal, commercial, and open-s
 </div>
 
 
+
+## Maintainer workflow
+
+Edit only `Universal/skills/` and `Universal/AgentStack-Rules.md` (platform-specific instructions live in `scripts/adapters/`). Rebuild both platform mirrors and all archives:
+
+```powershell
+.\scripts\build-release.ps1
+.\scripts\build-release.ps1 -CheckOnly
+.\tests\installer.tests.ps1
+```
+
+Use the tracked project files only for adopted projects; distinguish implemented from verified, and retain actual test evidence.

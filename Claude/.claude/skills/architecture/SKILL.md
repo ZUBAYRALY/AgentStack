@@ -5,6 +5,9 @@ user-invocable: true
 argument-hint: "[project-name] [stack-type]"
 ---
 
+> **AgentStack scope:** Existing project conventions and explicit requirements take precedence over these examples. Apply only relevant guidance. Use the shared rules for safe tests, approvals and truthful completion. Do not introduce dependencies or redesign unrelated parts without need.
+
+
 # 🏗️ Full-Stack System Architecture (Architecture.md)
 
 **Project Name**: `[Project Name]`  

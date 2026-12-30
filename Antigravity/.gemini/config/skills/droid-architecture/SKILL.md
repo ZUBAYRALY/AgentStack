@@ -5,6 +5,9 @@ user-invocable: true
 argument-hint: "[module-or-repository] [layer]"
 ---
 
+> **AgentStack scope:** Existing project conventions and explicit requirements take precedence over these examples. Apply only relevant guidance. Use the shared rules for safe tests, approvals and truthful completion. Do not introduce dependencies or redesign unrelated parts without need.
+
+
 # 🏛️ Droid Architecture Protocol – Clean Architecture & Data Layer
 
 This sub-workflow defines the architectural structure, layering boundaries, ViewModel patterns, Room database integration, and networking standards for Android applications.

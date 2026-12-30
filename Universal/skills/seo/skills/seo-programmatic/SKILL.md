@@ -15,6 +15,9 @@ metadata:
   category: seo
 ---
 
+> Resolve <seo_root> to the absolute installed SEO skill directory before executing any script. Quote paths on all platforms; use an available Python 3 interpreter. If unavailable, report the limitation instead of installing without approval.
+
+
 # Programmatic SEO Analysis & Planning
 
 Build and audit SEO pages generated at scale from structured data sources.
@@ -116,7 +119,7 @@ Unique content % = (words unique to this page) / (total words on page) × 100
 
 Measure against all other pages in the programmatic set. Shared headers, footers, and navigation are excluded from the calculation. Template boilerplate text IS included.
 
-**Metadata is scored separately.** This calculation covers body copy only, so a set that passes it can still carry one generated title/description shape on every URL. Run `python skills/seo/scripts/runtime.py run metadata_template.py --pairs-file <file> --json` (heuristic, deterministic string comparison) over the whole set and treat a `site_risk` of `high` as a gate failure regardless of body uniqueness.
+**Metadata is scored separately.** This calculation covers body copy only, so a set that passes it can still carry one generated title/description shape on every URL. Run `python "<seo_root>/scripts/runtime.py" run metadata_template.py --pairs-file <file> --json` (heuristic, deterministic string comparison) over the whole set and treat a `site_risk` of `high` as a gate failure regardless of body uniqueness.
 
 ## Canonical Strategy
 

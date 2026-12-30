@@ -18,6 +18,9 @@ metadata:
   category: seo
 ---
 
+> Resolve <seo_root> to the absolute installed SEO skill directory before executing any script. Quote paths on all platforms; use an available Python 3 interpreter. If unavailable, report the limitation instead of installing without approval.
+
+
 # Semantic Topic Clustering
 
 SERP-overlap-driven keyword clustering for content architecture. Groups keywords
@@ -80,7 +83,7 @@ the full algorithm.
 - Skip pairs where both are long-tail variants of the same head term (assume same cluster)
 
 **DataForSEO integration:** If DataForSEO MCP is available, use `serp_organic_live_advanced`
-instead of WebSearch for SERP data. Run `python skills/seo/scripts/runtime.py run dataforseo_costs.py check serp_organic_live_advanced --count N`
+instead of WebSearch for SERP data. Run `python "<seo_root>/scripts/runtime.py" run dataforseo_costs.py check serp_organic_live_advanced --count N`
 before each batch. If `"status": "needs_approval"`, show cost estimate and ask user.
 If `"status": "blocked"`, fall back to WebSearch.
 
@@ -312,7 +315,7 @@ After cluster planning or execution completes, offer:
 
 ## Security
 
-- All URLs fetched via `python skills/seo/scripts/runtime.py run render_page.py <url> --mode auto` (SPA-aware SSRF protection via `url_safety`)
+- All URLs fetched via `python "<seo_root>/scripts/runtime.py" run render_page.py <url> --mode auto` (SPA-aware SSRF protection via `url_safety`)
 - No credentials stored or transmitted
 - Output files contain no PII or API keys
 - DataForSEO cost checks run before every API call

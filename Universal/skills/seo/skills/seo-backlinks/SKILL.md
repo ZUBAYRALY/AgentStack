@@ -11,6 +11,9 @@ metadata:
   category: seo
 ---
 
+> Resolve <seo_root> to the absolute installed SEO skill directory before executing any script. Quote paths on all platforms; use an available Python 3 interpreter. If unavailable, report the limitation instead of installing without approval.
+
+
 # Backlink Profile Analysis
 
 ## Source Detection
@@ -18,13 +21,13 @@ metadata:
 Before analysis, detect available data sources:
 
 1. **DataForSEO MCP** (premium): Check if `dataforseo_backlinks_summary` tool is available
-2. **Moz API** (free signup): `python skills/seo/scripts/runtime.py run backlinks_auth.py --check moz --json`
-3. **Bing Webmaster** (free signup): `python skills/seo/scripts/runtime.py run backlinks_auth.py --check bing --json`
-4. **Keywords Everywhere** (free signup, single-metric): `python skills/seo/scripts/runtime.py run backlinks_auth.py --check keywordseverywhere --json`
+2. **Moz API** (free signup): `python "<seo_root>/scripts/runtime.py" run backlinks_auth.py --check moz --json`
+3. **Bing Webmaster** (free signup): `python "<seo_root>/scripts/runtime.py" run backlinks_auth.py --check bing --json`
+4. **Keywords Everywhere** (free signup, single-metric): `python "<seo_root>/scripts/runtime.py" run backlinks_auth.py --check keywordseverywhere --json`
 5. **Common Crawl** (always available): Domain-level graph with PageRank
 6. **Verification Crawler** (always available): Checks if known backlinks still exist
 
-Run `python skills/seo/scripts/runtime.py run backlinks_auth.py --check --json` to detect all sources at once.
+Run `python "<seo_root>/scripts/runtime.py" run backlinks_auth.py --check --json` to detect all sources at once.
 
 If no sources are configured beyond the always-available tier:
 - Still produce a report using Common Crawl domain metrics
@@ -49,11 +52,11 @@ Produce all 7 sections below. Each section lists data sources in preference orde
 
 **DataForSEO:** `dataforseo_backlinks_summary` → total backlinks, referring domains, domain rank, follow ratio, trend.
 
-**Moz API:** `python skills/seo/scripts/runtime.py run moz_api.py metrics <url> --json` → Domain Authority, Page Authority, Spam Score, linking root domains, external links.
+**Moz API:** `python "<seo_root>/scripts/runtime.py" run moz_api.py metrics <url> --json` → Domain Authority, Page Authority, Spam Score, linking root domains, external links.
 
-**Keywords Everywhere:** `python skills/seo/scripts/runtime.py run keywordseverywhere_api.py rank <domain> --json` → 0-10 domain rank only (no link counts). Use as a fallback when Moz isn't configured; do not use in place of Moz when both are available.
+**Keywords Everywhere:** `python "<seo_root>/scripts/runtime.py" run keywordseverywhere_api.py rank <domain> --json` → 0-10 domain rank only (no link counts). Use as a fallback when Moz isn't configured; do not use in place of Moz when both are available.
 
-**Common Crawl:** `python skills/seo/scripts/runtime.py run commoncrawl_graph.py <domain> --json` → PageRank, harmonic centrality, and low-confidence rank/presence data.
+**Common Crawl:** `python "<seo_root>/scripts/runtime.py" run commoncrawl_graph.py <domain> --json` → PageRank, harmonic centrality, and low-confidence rank/presence data.
 
 **Scoring:**
 
@@ -68,9 +71,9 @@ Produce all 7 sections below. Each section lists data sources in preference orde
 
 **DataForSEO:** `dataforseo_backlinks_anchors`
 
-**Moz API:** `python skills/seo/scripts/runtime.py run moz_api.py anchors <url> --json`
+**Moz API:** `python "<seo_root>/scripts/runtime.py" run moz_api.py anchors <url> --json`
 
-**Bing Webmaster:** `python skills/seo/scripts/runtime.py run bing_webmaster.py links <url> --json` (extract anchor text from link details)
+**Bing Webmaster:** `python "<seo_root>/scripts/runtime.py" run bing_webmaster.py links <url> --json` (extract anchor text from link details)
 
 **Healthy distribution benchmarks:**
 
@@ -89,9 +92,9 @@ Flag if exact-match anchors exceed 15% as a review heuristic; it may indicate un
 
 **DataForSEO:** `dataforseo_backlinks_referring_domains`
 
-**Moz API:** `python skills/seo/scripts/runtime.py run moz_api.py domains <url> --json` → domains with DA scores
+**Moz API:** `python "<seo_root>/scripts/runtime.py" run moz_api.py domains <url> --json` → domains with DA scores
 
-**Common Crawl:** `python skills/seo/scripts/runtime.py run commoncrawl_graph.py <domain> --json` → domain-level rank/presence data, no verified referring-domain counts
+**Common Crawl:** `python "<seo_root>/scripts/runtime.py" run commoncrawl_graph.py <domain> --json` → domain-level rank/presence data, no verified referring-domain counts
 
 Analyze:
 - **TLD distribution**: .edu, .gov, .org = high authority. Excessive .xyz, .info = low quality
@@ -103,9 +106,9 @@ Analyze:
 
 **DataForSEO:** `dataforseo_backlinks_bulk_spam_score` + toxic patterns from reference
 
-**Moz API:** Raw vendor spam_score from `python skills/seo/scripts/runtime.py run moz_api.py metrics <url> --json` (source-label the value; apply thresholds only if verified against current Moz docs)
+**Moz API:** Raw vendor spam_score from `python "<seo_root>/scripts/runtime.py" run moz_api.py metrics <url> --json` (source-label the value; apply thresholds only if verified against current Moz docs)
 
-**Verification Crawler:** `python skills/seo/scripts/runtime.py run verify_backlinks.py --target <url> --links <file> --json` (verify suspicious links still exist)
+**Verification Crawler:** `python "<seo_root>/scripts/runtime.py" run verify_backlinks.py --target <url> --links <file> --json` (verify suspicious links still exist)
 
 **High-risk indicators (flag immediately):**
 - Links from known PBN (Private Blog Network) domains
@@ -127,7 +130,7 @@ Load `../seo/references/backlink-quality.md` for the full 30 toxic patterns and 
 
 **DataForSEO:** `dataforseo_backlinks_backlinks` with target type "page"
 
-**Moz API:** `python skills/seo/scripts/runtime.py run moz_api.py pages <domain> --json`
+**Moz API:** `python "<seo_root>/scripts/runtime.py" run moz_api.py pages <domain> --json`
 
 Find:
 - Which pages attract the most backlinks
@@ -139,11 +142,11 @@ Find:
 
 **DataForSEO:** `dataforseo_backlinks_referring_domains` for both domains, then compare
 
-**Bing Webmaster:** `python skills/seo/scripts/runtime.py run bing_webmaster.py compare <url1> <url2> --json`
+**Bing Webmaster:** `python "<seo_root>/scripts/runtime.py" run bing_webmaster.py compare <url1> <url2> --json`
 only when both properties are registered and accessible to the same Bing API
 account. For arbitrary competitors, use DataForSEO, Moz, or Common Crawl.
 
-**Moz API:** Compare DA/PA between domains via `python skills/seo/scripts/runtime.py run moz_api.py metrics <url> --json` for each
+**Moz API:** Compare DA/PA between domains via `python "<seo_root>/scripts/runtime.py" run moz_api.py metrics <url> --json` for each
 
 Output:
 - Domains linking to competitor but NOT to target = link building opportunities
@@ -155,7 +158,7 @@ Output:
 
 **DataForSEO only:** `dataforseo_backlinks_backlinks` with date filters for 30/60/90 day changes
 
-**Verification Crawler:** For known links, verify current status with `python skills/seo/scripts/runtime.py run verify_backlinks.py --target <url> --links <file> --json`
+**Verification Crawler:** For known links, verify current status with `python "<seo_root>/scripts/runtime.py" run verify_backlinks.py --target <url> --links <file> --json`
 
 **Note:** Free sources cannot track new/lost links over time. If this section is requested without DataForSEO, inform the user: "Link velocity tracking requires the DataForSEO extension. Free sources provide point-in-time snapshots only."
 
@@ -206,7 +209,7 @@ This rule has been stated in this skill before and was violated anyway, so it is
 now checkable. **Before writing any backlink output, run the validator:**
 
 ```bash
-python skills/seo/scripts/runtime.py run validate_backlink_report.py --report <report>.json --json
+python "<seo_root>/scripts/runtime.py" run validate_backlink_report.py --report <report>.json --json
 ```
 
 Pass the sources you actually collected (`cc_data`, `moz_data`, `bing_data`,

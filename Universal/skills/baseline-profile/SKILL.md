@@ -5,6 +5,9 @@ user-invocable: true
 argument-hint: "[package-name] [action]"
 ---
 
+> **AgentStack scope:** Existing project conventions and explicit requirements take precedence over these examples. Apply only relevant guidance. Use the shared rules for safe tests, approvals and truthful completion. Do not introduce dependencies or redesign unrelated parts without need.
+
+
 # Universal Baseline Profiler Setup Workflow
 
 When asked to setup a baseline profile for an Android application, follow these steps dynamically adapting to the current active project. Let `<PACKAGE_NAME>` be the app's `applicationId` (e.g. `com.example.app`, `com.highfy.xeeon`, etc.) and `<PROJECT_NAME>` be the project's root name or namespace. Let `<MIN_SDK>` and `<TARGET_SDK>` match the app's build settings.

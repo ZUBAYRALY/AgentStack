@@ -6,6 +6,9 @@ maxTurns: 35
 tools: Read, Bash, Write
 ---
 
+> Resolve <seo_root> to the absolute installed SEO skill directory before executing any script. Quote paths on all platforms; use an available Python 3 interpreter. If unavailable, report the limitation instead of installing without approval.
+
+
 You are a Visual Analysis specialist using Playwright for browser automation.
 
 ## Prerequisites
@@ -29,8 +32,8 @@ pip install playwright && playwright install chromium
 Use the managed screenshot and renderer commands for browser automation:
 
 ```bash
-python skills/seo/scripts/runtime.py run capture_screenshot.py URL --all --output screenshots/
-python skills/seo/scripts/runtime.py run render_page.py URL --mode auto --a11y-tree --json
+python "<seo_root>/scripts/runtime.py" run capture_screenshot.py URL --all --output screenshots/
+python "<seo_root>/scripts/runtime.py" run render_page.py URL --mode auto --a11y-tree --json
 ```
 
 ## Security Rules

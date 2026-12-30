@@ -5,6 +5,9 @@ user-invocable: true
 argument-hint: "[model-or-repository] [layer]"
 ---
 
+> **AgentStack scope:** Existing project conventions and explicit requirements take precedence over these examples. Apply only relevant guidance. Use the shared rules for safe tests, approvals and truthful completion. Do not introduce dependencies or redesign unrelated parts without need.
+
+
 # 🏛️ Python Architecture Protocol – Clean Architecture & Data Layer
 
 This sub-workflow establishes the architectural separation, repository design patterns, async SQLAlchemy 2.0 ORM practices, and background task processing in Python.

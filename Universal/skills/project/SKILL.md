@@ -43,7 +43,11 @@ When the user runs `/project` or introduces a new project idea, the AI **MUST** 
 
 ---
 
-## 🎯 Stage 1: Discussion & Ideation Mode Rules
+## Existing project adoption
+- Audit actual files, dependencies, routes, data and tests without changing application code unless asked. Existing project work does not require restarting Stage 1.
+- Create tracking files only when adoption is requested. Mark features observed, implemented, verified, blocked or unknown based on evidence. Preserve existing architecture and settings.
+
+## Stage 1: Discussion & Ideation Mode Rules
 
 1. **Active Collaboration**:
    - Welcome the user to the new project brainstorming session.
@@ -71,7 +75,7 @@ The AI will transition from Stage 1 to Stage 2 **ONLY** when the user explicitly
 3. Create/populate `Architecture.md` in the project root using **[architecture](../architecture/SKILL.md)** with the selected tech stack, system diagram, and folder layout.
 4. Create/populate `Phases.md` in the project root using **[phases](../phases/SKILL.md)** with the project-specific phase roadmap.
 5. Create/update `Memory.md` (and `done.md`) in the project root using **[memory](../memory/SKILL.md)** and **[done](../done/SKILL.md)** with the project name, active phase, and initial state.
-6. Acknowledge to the user that all project documents are synchronized and ask for approval to begin Phase 1 code implementation.
+6. If the kickoff explicitly authorizes implementation, begin the agreed Phase 1 work; otherwise report the finalized plan and ask only if implementation authorization remains unclear.
 
 ---
 

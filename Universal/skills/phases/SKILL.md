@@ -5,6 +5,9 @@ user-invocable: true
 argument-hint: "[phase-number-or-milestone]"
 ---
 
+> **AgentStack scope:** Existing project conventions and explicit requirements take precedence over these examples. Apply only relevant guidance. Use the shared rules for safe tests, approvals and truthful completion. Do not introduce dependencies or redesign unrelated parts without need.
+
+
 # 🗺️ Project Build Order & Development Roadmap (Phases.md)
 
 **Project Name**: `[Project Name]`  
@@ -53,13 +56,13 @@ argument-hint: "[phase-number-or-milestone]"
 
 ### Phase 7 — Final Verification & Delivery
 - [ ] Verify zero console errors, zero compile warnings, and zero type mismatches.
-- [ ] Audit application against **[rules](../rules/SKILL.md)**, **[webstack](../webstack/SKILL.md)**, and **[droid](../droid/SKILL.md)**.
+- [ ] Audit application against relevant stack and rules skills only.
 - [ ] Final sync of **[memory](../memory/SKILL.md)** and **[done](../done/SKILL.md)**.
 - [ ] Confirm project is complete and ready for deployment / release.
 
 ---
 
 ## ⚡ Automatic AI Roadmap Tracking Protocol
-1. As each milestone or task is completed, update `Phases.md` in the **active project root** by marking the corresponding item `[x]` (do not overwrite the globally installed skill file).
+1. As each milestone or task is completed, update `Phases.md` in the **active project root** by marking the corresponding item `[x]` only after applicable acceptance criteria are verified; leave implemented but untested items unchecked and annotate their status (do not overwrite the globally installed skill file).
 2. If the user introduces new feature requirements, add them to the appropriate Phase or create a dedicated phase.
 3. Keep the **Current Active Phase** at the top of the project's `Phases.md` synchronized with actual project progress.

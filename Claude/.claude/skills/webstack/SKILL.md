@@ -11,6 +11,9 @@ metadata:
   validation: "Zod / TypeScript strict"
 ---
 
+> **AgentStack scope:** Existing project conventions and explicit requirements take precedence over these examples. Apply only relevant guidance. Use the shared rules for safe tests, approvals and truthful completion. Do not introduce dependencies or redesign unrelated parts without need.
+
+
 # 🌐 WebStack: Master Full-Stack Web Development Skill
 
 This skill provides comprehensive full-stack web engineering intelligence for building high-performance, type-safe, and production-grade web applications with modern frontend and backend architectures.
@@ -37,7 +40,7 @@ When working within an active project, this skill synchronizes with the workspac
 - 🪄 **[motion](../motion/SKILL.md)**: Smooth spring animations, micro-interactions, and layout transitions (`motion/react`).
 - 🔍 **[seo](../seo/SKILL.md)**: Technical SEO audits, Schema.org markup, XML sitemaps, and Core Web Vitals optimization.
 
-> ⚡ **Mandatory Execution Rule**: After completing every endpoint, component, database model, bug fix, or milestone, the AI must automatically update the project's `Memory.md`, `done.md`, and `Phases.md`.
+> **Project tracking:** Update existing opted-in project tracking files once per implementation turn, using evidence and noting untested work.
 
 ---
 
@@ -49,20 +52,20 @@ When working within an active project, this skill synchronizes with the workspac
    - Explicitly handle all 4 core states: **Loading**, **Empty**, **Error (with actionable retry)**, and **Populated Content**.
 
 2. **No Fake Success (End-to-End Persistence)**:
-   - Never report success unless the backend actually executed and persisted the change:
+   - For persisted mutations, verify the backend and stored result. For UI-only, read-only or local operations, verify the appropriate acceptance criteria. Do not report untested behavior as verified.
      $$\text{UI (Client)} \longrightarrow \text{API Route} \longrightarrow \text{Service Layer} \longrightarrow \text{Prisma / Database} \longrightarrow \text{Persisted Result} \longrightarrow \text{UI}$$
 
 3. **Targeted Edits Only**:
-   - Touch **ONLY** the specific file, component, or endpoint requested by the user.
+   - Keep changes scoped to the request, including necessary dependent files and tests.
    - Never perform sweeping unrequested refactors.
 
 4. **Full Code & Clean Output Mandate**:
-   - Always output the **FULL** updated file when creating or replacing code, with no truncation placeholders.
+   - Edit complete files directly; summarize the diff unless full file text is requested.
    - Keep newly generated code free of unnecessary comments; preserve existing unrelated comments unless asked.
 
 5. **Direct Access & No Unauthorized Commands**:
    - Application must load cleanly and directly without auth traps or infinite redirect loops during active development.
-   - Do **NOT** run build commands (`npm run build`), database migrations, or automated browser tests unless explicitly requested.
+   - Run safe targeted local checks when permitted; require approval for destructive migrations, installs, remote writes or costly operations.
 
 ---
 

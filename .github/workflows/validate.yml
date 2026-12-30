@@ -1,0 +1,13 @@
+name: Validate AgentStack
+on: [push, pull_request]
+jobs:
+  validate:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify generated skill mirrors
+        shell: pwsh
+        run: ./scripts/build-release.ps1 -CheckOnly
+      - name: Test installer
+        shell: pwsh
+        run: ./tests/installer.tests.ps1

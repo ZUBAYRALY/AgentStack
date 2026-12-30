@@ -17,6 +17,9 @@ metadata:
   category: seo
 ---
 
+> Resolve <seo_root> to the absolute installed SEO skill directory before executing any script. Quote paths on all platforms; use an available Python 3 interpreter. If unavailable, report the limitation instead of installing without approval.
+
+
 # Search Experience Optimization (SXO)
 
 SXO bridges the gap between SEO (what Google rewards) and UX (what users need).
@@ -43,8 +46,8 @@ well-optimized it is.
 
 ### Step 1: Target Acquisition
 
-1. Fetch the target URL via `python skills/seo/scripts/runtime.py run render_page.py <URL> --mode auto` (SPA-aware and SSRF-safe)
-2. Parse with `python skills/seo/scripts/runtime.py run parse_html.py <URL>` to extract: title, H1, meta description,
+1. Fetch the target URL via `python "<seo_root>/scripts/runtime.py" run render_page.py <URL> --mode auto` (SPA-aware and SSRF-safe)
+2. Parse with `python "<seo_root>/scripts/runtime.py" run parse_html.py <URL>` to extract: title, H1, meta description,
    headings hierarchy, word count, schema markup, CTAs, media elements
 3. If no keyword provided, extract primary keyword from title tag + H1 overlap
 4. Validate keyword is non-empty before proceeding
@@ -244,7 +247,7 @@ The SXO score is **separate** from the main SEO Health Score.
 ## Quality Checklist
 
 Before delivering results, verify:
-- [ ] Target URL was fetched via `python skills/seo/scripts/runtime.py run render_page.py <URL> --mode auto` (not raw curl/fetch)
+- [ ] Target URL was fetched via `python "<seo_root>/scripts/runtime.py" run render_page.py <URL> --mode auto` (not raw curl/fetch)
 - [ ] Page type classification uses taxonomy from references
 - [ ] At least 5 SERP results were analyzed
 - [ ] User stories cite specific SERP signals as evidence

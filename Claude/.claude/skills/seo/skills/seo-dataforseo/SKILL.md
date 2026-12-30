@@ -48,7 +48,7 @@ DataForSEO charges per API call. Be efficient:
 
 **Before every DataForSEO MCP call**, run cost estimation:
 ```
-python skills/seo/scripts/runtime.py run dataforseo_costs.py check <endpoint> [--count N]
+python "<seo_root>/scripts/runtime.py" run dataforseo_costs.py check <endpoint> [--count N]
 ```
 
 - If `"status": "approved"` → proceed with the API call
@@ -57,7 +57,7 @@ python skills/seo/scripts/runtime.py run dataforseo_costs.py check <endpoint> [-
 
 **After each API call completes**, log the cost:
 ```
-python skills/seo/scripts/runtime.py run dataforseo_costs.py log <endpoint> <actual_cost>
+python "<seo_root>/scripts/runtime.py" run dataforseo_costs.py log <endpoint> <actual_cost>
 ```
 
 **User commands for cost management:**

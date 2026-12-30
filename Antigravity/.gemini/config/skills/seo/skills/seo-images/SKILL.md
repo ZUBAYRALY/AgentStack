@@ -16,6 +16,9 @@ metadata:
   category: seo
 ---
 
+> Resolve <seo_root> to the absolute installed SEO skill directory before executing any script. Quote paths on all platforms; use an available Python 3 interpreter. If unavailable, report the limitation instead of installing without approval.
+
+
 # Image Optimization Analysis
 
 ## Checks
@@ -106,7 +109,7 @@ Third-party reporting and Wikipedia describe a Rust-based JPEG XL decoder as shi
 
 #### Detected lazy-loader methods (`lazy_method` field)
 
-`python skills/seo/scripts/runtime.py run parse_html.py` classifies each image's lazy-loading mechanism via the
+`python "<seo_root>/scripts/runtime.py" run parse_html.py` classifies each image's lazy-loading mechanism via the
 `lazy_method` field on every image entry. Five values:
 
 | `lazy_method` | Signal detected | Common stack |
@@ -321,13 +324,13 @@ https://support.google.com/merchants/answer/14743464
 
 ```bash
 # Audit a directory for the IPTC label (counts: missing, ai, captured, etc.)
-python skills/seo/scripts/runtime.py run iptc_ai_label.py audit ./images/ --json
+python "<seo_root>/scripts/runtime.py" run iptc_ai_label.py audit ./images/ --json
 
 # Audit a single image
-python skills/seo/scripts/runtime.py run iptc_ai_label.py audit ./hero.webp --json
+python "<seo_root>/scripts/runtime.py" run iptc_ai_label.py audit ./hero.webp --json
 
 # Inject the AI label into an image
-python skills/seo/scripts/runtime.py run iptc_ai_label.py inject ./ai-hero.webp \
+python "<seo_root>/scripts/runtime.py" run iptc_ai_label.py inject ./ai-hero.webp \
     --source-type trainedAlgorithmicMedia
 
 # Other vocabulary values:

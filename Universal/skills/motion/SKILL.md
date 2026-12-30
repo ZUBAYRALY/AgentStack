@@ -11,6 +11,9 @@ metadata:
   import_react: "motion/react"
 ---
 
+> **AgentStack scope:** Existing project conventions and explicit requirements take precedence over these examples. Apply only relevant guidance. Use the shared rules for safe tests, approvals and truthful completion. Do not introduce dependencies or redesign unrelated parts without need.
+
+
 # 🪄 Motion: Modern Animation & Micro-Interactions Skill
 
 This skill provides expert animation engineering for React, Next.js, and modern JavaScript applications using **Motion** (`motion/react`).
@@ -31,10 +34,11 @@ This skill provides expert animation engineering for React, Next.js, and modern 
 
 ---
 
-## 📦 Package & Imports Reference
+## Package & Imports Reference
+Use the existing animation stack; prefer CSS when sufficient. Do not scale tabs, navigation or other layout-sensitive controls by default. Keep motion subtle and respect reduced-motion preferences.
 
 ```bash
-# Modern installation (v11+)
+# Install only with user approval if no compatible animation library is already present
 npm install motion
 ```
 
@@ -57,8 +61,8 @@ import { motion, AnimatePresence, useScroll, useTransform, useSpring } from "mot
 ### 1. Interactive Buttons & Clickables
 ```tsx
 <motion.button
-  whileHover={{ scale: 1.02, transition: { duration: 0.15 } }}
-  whileTap={{ scale: 0.98 }}
+  whileHover={{ opacity: 0.92 }}
+  whileTap={{ scale: 0.99 }}
   className="btn-primary"
 >
   Click Me

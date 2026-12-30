@@ -13,6 +13,9 @@ metadata:
   category: seo
 ---
 
+> Resolve <seo_root> to the absolute installed SEO skill directory before executing any script. Quote paths on all platforms; use an available Python 3 interpreter. If unavailable, report the limitation instead of installing without approval.
+
+
 # Sitemap Analysis & Generation
 
 ## Mode 1: Analyze Existing Sitemap
@@ -20,7 +23,7 @@ metadata:
 Discover candidates before reporting a sitemap missing:
 
 ```bash
-python skills/seo/scripts/runtime.py run sitemap_discovery.py <url> --json
+python "<seo_root>/scripts/runtime.py" run sitemap_discovery.py <url> --json
 ```
 
 The helper reads every bounded `Sitemap:` declaration in robots.txt, validates

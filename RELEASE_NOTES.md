@@ -1,9 +1,20 @@
-﻿# Release Notes
+# Release Notes
 
 All notable changes to AgentStack are documented here. Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.1.0] - 2026-12-30
+
+- Unified Windows setup with Claude, Antigravity, both and cancel options.
+- Safe managed instruction merges, timestamped backups, idempotent installs, verification and error rollback. Existing permission settings are preserved rather than forced to bypass/TURBO.
+- Shared contextual skill routing, smaller task-specific bundles, repository-aware defaults and clear verification rules.
+- Cross-agent session recovery and evidence-backed project tracking.
+- Registered Claude SEO agents and absolute SEO script-root guidance; sequential fallback when delegation is unavailable.
+- Canonical Universal skill source, generated adapters and package validation.
+- Installer regression checks and CI validation. All 24 core skills and 24 nested SEO skills retained.
+
+---
 ## [3.0.0] — 2026-12-26
 
 ### Highlights

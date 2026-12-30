@@ -16,6 +16,9 @@ metadata:
   category: seo
 ---
 
+> Resolve <seo_root> to the absolute installed SEO skill directory before executing any script. Quote paths on all platforms; use an available Python 3 interpreter. If unavailable, report the limitation instead of installing without approval.
+
+
 # SEO Drift Monitor (April 2026)
 
 Git for your SEO. Capture baselines, detect regressions, track changes over time.
@@ -95,16 +98,16 @@ Captures the current state of a page and stores it.
 
 **Steps:**
 1. Validate URL (SSRF protection via `google_auth.validate_url()`)
-2. Fetch page via `python skills/seo/scripts/runtime.py run fetch_page.py <URL>`
-3. Parse HTML via `python skills/seo/scripts/runtime.py run parse_html.py <URL>`
-4. Optionally fetch CWV via `python skills/seo/scripts/runtime.py run pagespeed_check.py <URL>` (use `--skip-cwv` to skip)
+2. Fetch page via `python "<seo_root>/scripts/runtime.py" run fetch_page.py <URL>`
+3. Parse HTML via `python "<seo_root>/scripts/runtime.py" run parse_html.py <URL>`
+4. Optionally fetch CWV via `python "<seo_root>/scripts/runtime.py" run pagespeed_check.py <URL>` (use `--skip-cwv` to skip)
 5. Hash HTML body and schema content (SHA-256)
 6. Store snapshot in SQLite
 
 **Execution:**
 ```bash
-python skills/seo/scripts/runtime.py run drift_baseline.py <url>
-python skills/seo/scripts/runtime.py run drift_baseline.py <url> --skip-cwv
+python "<seo_root>/scripts/runtime.py" run drift_baseline.py <url>
+python "<seo_root>/scripts/runtime.py" run drift_baseline.py <url> --skip-cwv
 ```
 
 **Output:** JSON with baseline ID, timestamp, URL, and summary of captured elements.
@@ -126,16 +129,16 @@ Fetches the current page state and diffs it against the most recent baseline.
 
 **Execution:**
 ```bash
-python skills/seo/scripts/runtime.py run drift_compare.py <url>
-python skills/seo/scripts/runtime.py run drift_compare.py <url> --baseline-id 5
-python skills/seo/scripts/runtime.py run drift_compare.py <url> --skip-cwv
+python "<seo_root>/scripts/runtime.py" run drift_compare.py <url>
+python "<seo_root>/scripts/runtime.py" run drift_compare.py <url> --baseline-id 5
+python "<seo_root>/scripts/runtime.py" run drift_compare.py <url> --skip-cwv
 ```
 
 **Output:** JSON with all triggered rules, old/new values, severity, and actions.
 
 After comparison, offer to generate an HTML report:
 ```bash
-python skills/seo/scripts/runtime.py run drift_report.py <comparison_json_file> --output drift-report.html
+python "<seo_root>/scripts/runtime.py" run drift_report.py <comparison_json_file> --output drift-report.html
 ```
 
 ---
@@ -146,8 +149,8 @@ Shows all baselines and comparisons for a URL.
 
 **Execution:**
 ```bash
-python skills/seo/scripts/runtime.py run drift_history.py <url>
-python skills/seo/scripts/runtime.py run drift_history.py <url> --limit 10
+python "<seo_root>/scripts/runtime.py" run drift_history.py <url>
+python "<seo_root>/scripts/runtime.py" run drift_history.py <url> --limit 10
 ```
 
 **Output:** JSON array of baselines (newest first) with timestamps and comparison summaries.
@@ -187,7 +190,7 @@ When drift is detected, recommend the appropriate specialized skill:
 
 ## Security
 
-- **All URL fetching** goes through `python skills/seo/scripts/runtime.py run fetch_page.py`, which enforces SSRF protection
+- **All URL fetching** goes through `python "<seo_root>/scripts/runtime.py" run fetch_page.py`, which enforces SSRF protection
   (blocks private IPs, loopback, reserved ranges, GCP metadata endpoints)
 - **No curl, no subprocess HTTP calls** -- only the project's validated fetch pipeline
 - **All SQLite queries** use parameterized placeholders (`?`), never string interpolation

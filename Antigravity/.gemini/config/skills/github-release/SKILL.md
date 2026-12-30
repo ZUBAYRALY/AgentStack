@@ -8,6 +8,9 @@ metadata:
   purpose: "Closed-Source Android App GitHub Release & Distribution"
 ---
 
+> **Release authorization:** Preparing assets does not authorize publishing, tagging, signing or uploading. Preserve the existing license; only draft a proprietary EULA when explicitly requested and do not assume ownership. Ask before changing licenses, version tags or remote releases.
+
+
 # 📦 GitHub Release Protocol – Closed Source Android App (`/github-release`)
 
 This skill defines the complete process of preparing and publishing an official release of an Android app on GitHub without revealing proprietary source code.

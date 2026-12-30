@@ -15,6 +15,9 @@ metadata:
   category: seo
 ---
 
+> Resolve <seo_root> to the absolute installed SEO skill directory before executing any script. Quote paths on all platforms; use an available Python 3 interpreter. If unavailable, report the limitation instead of installing without approval.
+
+
 # Content Quality & E-E-A-T Analysis
 
 ## Google's "Who / How / Why" Test (canonical heuristic)
@@ -144,8 +147,8 @@ For "humanize this", "remove watermarks", or "clean up this draft", run the
 bundled cleanup script on the user's own content:
 
 ```bash
-python skills/seo/scripts/runtime.py run content_humanize.py draft.md -o cleaned.md
-cat draft.md | python skills/seo/scripts/runtime.py run content_humanize.py --json
+python "<seo_root>/scripts/runtime.py" run content_humanize.py draft.md -o cleaned.md
+cat draft.md | python "<seo_root>/scripts/runtime.py" run content_humanize.py --json
 ```
 
 Two deterministic passes, both logged in the JSON output:

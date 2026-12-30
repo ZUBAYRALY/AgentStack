@@ -11,6 +11,9 @@ metadata:
   performance: "Baseline Profile + Macrobenchmark"
 ---
 
+> **AgentStack scope:** Existing project conventions and explicit requirements take precedence over these examples. Apply only relevant guidance. Use the shared rules for safe tests, approvals and truthful completion. Do not introduce dependencies or redesign unrelated parts without need.
+
+
 # 🤖 Droid: Expert Android & Jetpack Compose Skill
 
 This skill provides end-to-end Android engineering intelligence for production-ready, crash-free, and high-performance Android applications built with **Kotlin** and **Jetpack Compose**.
@@ -37,7 +40,7 @@ When working within an active project, this skill synchronizes with the workspac
 - 🎨 **[ui-ux-pro-max](../ui-ux-pro-max/SKILL.md)**: Jetpack Compose stack dataset (`jetpack-compose.csv`), Material 3 design tokens, typography scale, and layout guidelines.
 - ℹ️ *Note: Web SEO (`seo`) and Motion (`motion`) are web-only and excluded from Android native applications.*
 
-> ⚡ **Mandatory Execution Rule**: After completing every screen, ViewModel, Room query, bug fix, or milestone, the AI must automatically update the project's `Memory.md`, `done.md`, and `Phases.md`.
+> **Project tracking:** Update existing opted-in project tracking files once per implementation turn, using evidence and noting untested work.
 
 ---
 
@@ -63,7 +66,7 @@ When working within an active project, this skill synchronizes with the workspac
 5. **Offline-First UX, Security & Safe Execution**:
    - Persist user changes locally first (Room/DataStore) and wrap risky I/O in `runCatching` or safe API handlers.
    - Store secrets in `EncryptedSharedPreferences` or Android Keystore, enforce `android:usesCleartextTraffic="false"` and `android:allowBackup="false"`, and never commit signing keystores.
-   - Make targeted edits only, provide complete files without truncation, and do not run Gradle build/emulator commands unless requested.
+   - Keep changes scoped; run safe targeted local checks when permitted. Require approval for destructive migrations, installs, remote writes or costly operations.
 
 ---
 

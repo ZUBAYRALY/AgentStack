@@ -15,6 +15,9 @@ metadata:
   category: seo
 ---
 
+> Resolve <seo_root> to the absolute installed SEO skill directory before executing any script. Quote paths on all platforms; use an available Python 3 interpreter. If unavailable, report the limitation instead of installing without approval.
+
+
 # FLOW Framework: Find · Leverage · Optimize · Win
 
 FLOW is an evidence-led SEO operating model built for the AI-search era. Claude SEO
@@ -82,7 +85,7 @@ Load prompt files on demand, only for the stage the user requests.
 2. Display the full index: all 41 prompts with stage, name, trigger conditions
 
 ### On `/seo flow sync`
-1. Run: `python skills/seo/scripts/runtime.py run sync_flow.py`
+1. Run: `python "<seo_root>/scripts/runtime.py" run sync_flow.py`
 2. Display the JSON summary (files added, updated, unchanged)
 3. Show attribution notice after sync completes
 

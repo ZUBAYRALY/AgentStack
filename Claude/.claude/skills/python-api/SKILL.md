@@ -5,6 +5,9 @@ user-invocable: true
 argument-hint: "[router-or-endpoint] [schema]"
 ---
 
+> **AgentStack scope:** Existing project conventions and explicit requirements take precedence over these examples. Apply only relevant guidance. Use the shared rules for safe tests, approvals and truthful completion. Do not introduce dependencies or redesign unrelated parts without need.
+
+
 # ⚡ Python API Protocol – FastAPI & Schema Validation
 
 This sub-workflow governs REST API design, Pydantic v2 schema validation, request/response models, middleware, and dependency injection in Python applications.

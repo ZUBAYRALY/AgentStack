@@ -107,7 +107,7 @@ Google's doorway page algorithm penalizes programmatic location pages with thin/
 > when the body copy is entirely original; this heuristic check does not
 > claim any specific Google ranking or spam update targeted this pattern.
 > Check with
-> `python skills/seo/scripts/runtime.py run metadata_template.py --pairs-file <file> --json`.
+> `python "<seo_root>/scripts/runtime.py" run metadata_template.py --pairs-file <file> --json`.
 > The CTA requirement above means a CTA written for this page, not one
 > appended to every page by a template.
 
